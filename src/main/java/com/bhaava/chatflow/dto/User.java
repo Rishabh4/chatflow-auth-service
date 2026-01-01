@@ -15,6 +15,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(updatable = false, nullable = false)
     private UUID userId;
+
     private String firstName;
     private String middleName;
     private String lastName;
@@ -24,16 +25,20 @@ public class User {
 
     @Column(nullable = false)
     private String password;
+
     private String displayName;
     private LocalDate dateOfBirth;
+
+    @Enumerated(EnumType.STRING)
     private Gender gender;
+    
     private String address;
     private String city;
     private String state;
     private String country;
 
     @Column(nullable = false)
-    private Long phoneNumber;
+    private String phoneNumber;
 
     @Column(nullable = false)
     private boolean isActive;
